@@ -25,7 +25,7 @@ export default function ClinicsSection() {
             slug: c.slug || c.id,
             name: c.name,
             summary: c.shortDescription || c.description || '',
-            image: resolveMediaUrl(c.coverImageUrl) || resolveMediaUrl(c.logoUrl) || c.image || '',
+            image: resolveMediaUrl(c.coverUrl || c.coverImageUrl) || resolveMediaUrl(c.logoUrl) || c.image || '',
           }))
         )
       })

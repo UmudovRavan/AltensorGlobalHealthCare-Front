@@ -2,7 +2,6 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import ScrollToTop from '../components/common/ScrollToTop'
 import MainLayout from '../layouts/MainLayout'
 import AboutPage from '../pages/AboutPage'
-import BlogPage from '../pages/BlogPage'
 import ClinicsPage from '../pages/ClinicsPage'
 import DoctorsPage from '../pages/DoctorsPage'
 import HomePage from '../pages/HomePage'
@@ -15,7 +14,6 @@ import {
   SymptomsPage,
   ZagrebPage,
 } from '../pages/InfoPage'
-import ReviewsPage from '../pages/ReviewsPage'
 import ServicesPage from '../pages/ServicesPage'
 import TreatmentPlanPage from '../pages/TreatmentPlanPage'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
@@ -68,18 +66,11 @@ export default function AppRouter() {
           <Route path="/en/clinics" element={<ClinicsPage />} />
           <Route path="/en/clinics/:slug" element={<ClinicsPage />} />
 
-          {/* Reviews */}
-          <Route path="/en/patient-reviews" element={<ReviewsPage />} />
-
           {/* Zagreb / Altensor Healthcare */}
           <Route path="/en/zagreb" element={<ZagrebPage />} />
           <Route path="/en/zagreb/:subpage" element={<ZagrebPage />} />
           <Route path="/en/altensor-healthcare" element={<ZagrebPage />} />
           <Route path="/en/altensor-healthcare/:subpage" element={<ZagrebPage />} />
-
-          {/* Blog */}
-          <Route path="/en/blog" element={<BlogPage />} />
-          <Route path="/en/blog/:slug" element={<BlogPage />} />
 
           {/* Utility & Legal */}
           <Route path="/en/medical-symptoms" element={<SymptomsPage />} />

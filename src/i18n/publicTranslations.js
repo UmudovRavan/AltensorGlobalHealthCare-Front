@@ -6,7 +6,7 @@ export const PUBLIC_TRANSLATIONS = {
       howItWorks: 'How it works',
       gezobaTravel: 'Gezoba Travel',
       aviadesk: 'Aviadesk',
-      acarRent: 'acar.az Rent',
+      acarRent: 'Urban Rent Car',
       travelInsurance: 'Travel Insurance',
       eVisa: 'E-Visa Application',
       contact: 'Contact',
@@ -29,7 +29,7 @@ export const PUBLIC_TRANSLATIONS = {
         'Dedicated patient coordinators guide you from your first inquiry through specialist matching, transparent clinic quotes, appointment scheduling, and post-treatment follow-up in Baku.',
       travelTitle: 'Travel & Accommodation',
       travelText:
-        'Partner flights via Aviadesk, vetted hotel accommodations with Gezoba Travel, car rentals via acar.az, e-visa assistance, and travel insurance organized in one seamless itinerary.',
+        'Partner flights via Aviadesk, vetted hotel accommodations with Gezoba Travel, car rentals via Urban Rent Car, e-visa assistance, and travel insurance organized in one seamless itinerary.',
     },
     home: {
       heroQuote: 'Get Your Free Quote',
@@ -177,7 +177,7 @@ export const PUBLIC_TRANSLATIONS = {
           stepNumber: 3,
           title: 'Travel, E-Visa & Insurance support',
           content:
-            'Our coordination team assists with your Azerbaijan E-Visa application, travel insurance, flight coordination via Aviadesk, hotel stay with Gezoba Travel, and car rental via acar.az.',
+            'Our coordination team assists with your Azerbaijan E-Visa application, travel insurance, flight coordination via Aviadesk, hotel stay with Gezoba Travel, and car rental via Urban Rent Car.',
         },
         {
           stepNumber: 4,
@@ -211,11 +211,12 @@ export const PUBLIC_TRANSLATIONS = {
             'Altensor Global Healthcare partners with Aviadesk to provide seamless flight options, flexible scheduling, and dedicated ticketing support for international patients and accompanying family members flying to Baku.',
           ],
         },
-        'acar-rent': {
-          title: 'acar.az Rent',
+        'urban-rent-car': {
+          title: 'Urban Rent Car',
           subtitle: 'Trusted car rental & mobility partner in Baku',
+          externalLabel: 'Visit Urban Rent Car on Instagram',
           paragraphs: [
-            'In partnership with acar.az Rent, patients and their families can arrange comfortable, reliable vehicles with or without a driver for effortless transportation between the airport, hotel, and clinics in Baku.',
+            'In partnership with Urban Rent Car, patients and their families can arrange comfortable, reliable vehicles with or without a driver for effortless transportation between the airport, hotel, and clinics in Baku.',
           ],
         },
         'travel-insurance': {
@@ -540,7 +541,7 @@ export const PUBLIC_TRANSLATIONS = {
       howItWorks: 'Necə işləyir',
       gezobaTravel: 'Gezoba Travel',
       aviadesk: 'Aviadesk',
-      acarRent: 'acar.az Rent',
+      acarRent: 'Urban Rent Car',
       travelInsurance: 'Səyahət Sığortası',
       eVisa: 'E-Viza Müraciəti',
       contact: 'Əlaqə',
@@ -563,7 +564,7 @@ export const PUBLIC_TRANSLATIONS = {
         'Şəxsi koordinatorlarımız ilk sorğudan həkim seçiminə, şəffaf klinika təkliflərinə, görüşlərin təyin edilməsinə və Bakıda müalicə sonrası nəzarətə qədər sizə bələdçilik edir.',
       travelTitle: 'Səyahət və Yerləşmə',
       travelText:
-        'Aviadesk ilə uçuşlar, Gezoba Travel ilə otellər, acar.az ilə avtomobil kirayəsi, e-viza dəstəyi və səyahət sığortası vahid səfər planında təşkil olunur.',
+        'Aviadesk ilə uçuşlar, Gezoba Travel ilə otellər, Urban Rent Car ilə avtomobil kirayəsi, e-viza dəstəyi və səyahət sığortası vahid səfər planında təşkil olunur.',
     },
     home: {
       heroQuote: 'Pulsuz Təklif Alın',
@@ -711,7 +712,7 @@ export const PUBLIC_TRANSLATIONS = {
           stepNumber: 3,
           title: 'Səyahət, E-Viza və Sığorta dəstəyi',
           content:
-            'Koordinasiya komandamız Azərbaycan E-Viza müraciəti, səyahət sığortası, Aviadesk ilə uçuşlar, Gezoba Travel ilə otel və acar.az ilə avtomobil kirayəsində köməklik göstərir.',
+            'Koordinasiya komandamız Azərbaycan E-Viza müraciəti, səyahət sığortası, Aviadesk ilə uçuşlar, Gezoba Travel ilə otel və Urban Rent Car ilə avtomobil kirayəsində köməklik göstərir.',
         },
         {
           stepNumber: 4,
@@ -745,11 +746,12 @@ export const PUBLIC_TRANSLATIONS = {
             'Altensor Global Healthcare Bakıya uçan beynəlxalq pasiyentlər və onların ailə üzvləri üçün rahat uçuş seçimləri, çevik cədvəl və fərdi bilet dəstəyi təqdim etmək üçün Aviadesk ilə əməkdaşlıq edir.',
           ],
         },
-        'acar-rent': {
-          title: 'acar.az Rent',
+        'urban-rent-car': {
+          title: 'Urban Rent Car',
           subtitle: 'Bakıda etibarlı avtomobil kirayəsi və nəqliyyat tərəfdaşı',
+          externalLabel: 'Urban Rent Car Instagram səhifəsi',
           paragraphs: [
-            'acar.az Rent ilə tərəfdaşlıq çərçivəsində pasiyentlər və ailələri hava limanı, otel və Bakıdakı klinikalar arasında rahat gediş-gəliş üçün sürücülü və ya sürücüsüz avtomobil sifariş edə bilərlər.',
+            'Urban Rent Car ilə tərəfdaşlıq çərçivəsində pasiyentlər və ailələri hava limanı, otel və Bakıdakı klinikalar arasında rahat gediş-gəliş üçün sürücülü və ya sürücüsüz avtomobil sifariş edə bilərlər.',
           ],
         },
         'travel-insurance': {
@@ -1116,7 +1118,7 @@ export const PUBLIC_TRANSLATIONS = {
       howItWorks: 'Как это работает',
       gezobaTravel: 'Gezoba Travel',
       aviadesk: 'Aviadesk',
-      acarRent: 'acar.az Rent',
+      acarRent: 'Urban Rent Car',
       travelInsurance: 'Страхование путешествий',
       eVisa: 'Оформление E-Visa',
       contact: 'Контакты',
@@ -1135,7 +1137,7 @@ export const PUBLIC_TRANSLATIONS = {
         'Персональные координаторы сопровождают вас от первого запроса до подбора врача, получения прозрачных предложений клиник, записи на прием и последующего наблюдения в Баку.',
       travelTitle: 'Поездка и проживание',
       travelText:
-        'Перелеты с Aviadesk, отели с Gezoba Travel, аренда авто через acar.az, оформление e-visa и страхование путешествий в одном удобном маршруте.',
+        'Перелеты с Aviadesk, отели с Gezoba Travel, аренда авто через Urban Rent Car, оформление e-visa и страхование путешествий в одном удобном маршруте.',
     },
     home: {
       heroQuote: 'Получить бесплатный расчет',
@@ -1283,7 +1285,7 @@ export const PUBLIC_TRANSLATIONS = {
           stepNumber: 3,
           title: 'Поездка, E-Visa и страховка',
           content:
-            'Наша команда поможет с оформлением электронной визы в Азербайджан, страховкой, авиабилетами через Aviadesk, отелем с Gezoba Travel и арендой авто через acar.az.',
+            'Наша команда поможет с оформлением электронной визы в Азербайджан, страховкой, авиабилетами через Aviadesk, отелем с Gezoba Travel и арендой авто через Urban Rent Car.',
         },
         {
           stepNumber: 4,
@@ -1317,11 +1319,12 @@ export const PUBLIC_TRANSLATIONS = {
             'Altensor Global Healthcare сотрудничает с Aviadesk для подбора удобных рейсов, гибкого расписания и поддержки по авиабилетам для пациентов и их семей, прилетающих в Баку.',
           ],
         },
-        'acar-rent': {
-          title: 'acar.az Rent',
+        'urban-rent-car': {
+          title: 'Urban Rent Car',
           subtitle: 'Надежный партнер по аренде автомобилей в Баку',
+          externalLabel: 'Страница Urban Rent Car в Instagram',
           paragraphs: [
-            'В партнерстве с acar.az Rent пациенты и их близкие могут арендовать комфортные автомобили с водителем или без для поездок между аэропортом, отелем и клиниками в Баку.',
+            'В партнерстве с Urban Rent Car пациенты и их близкие могут арендовать комфортные автомобили с водителем или без для поездок между аэропортом, отелем и клиниками в Баку.',
           ],
         },
         'travel-insurance': {

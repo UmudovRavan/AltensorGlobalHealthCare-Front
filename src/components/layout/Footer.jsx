@@ -34,23 +34,25 @@ export default function Footer() {
             </div>
 
             {/* Resources */}
-            <div>
-              <h4 className="mb-5 text-[1.8rem] font-bold">{t('footer.resources')}</h4>
-              <ul className="space-y-2.5 text-[1.4rem] text-white/90">
-                {FOOTER_RESOURCES.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="transition-opacity hover:underline hover:opacity-80"
-                    >
-                      {item.labelKey ? t(item.labelKey, item.label) : item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {FOOTER_RESOURCES.length > 0 && (
+              <div>
+                <h4 className="mb-5 text-[1.8rem] font-bold">{t('footer.resources')}</h4>
+                <ul className="space-y-2.5 text-[1.4rem] text-white/90">
+                  {FOOTER_RESOURCES.map((item) => (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        className="transition-opacity hover:underline hover:opacity-80"
+                      >
+                        {item.labelKey ? t(item.labelKey, item.label) : item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-            <div className="hidden md:block" />
+            <div className={FOOTER_RESOURCES.length > 0 ? 'hidden md:block' : 'hidden md:col-span-2 md:block'} />
 
             {/* Coordinator Block */}
             <div className="md:col-span-3">

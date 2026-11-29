@@ -128,8 +128,33 @@ const adminService = {
 
   // Clinics
   async getClinics() {
-    const res = await apiClient.get('/admin/clinics')
-    return res?.data || []
+    const [adminRes, enRes, azRes, ruRes] = await Promise.all([
+      apiClient.get('/admin/clinics').catch(() => null),
+      apiClient.get('/public/clinics?lang=en', { headers: { 'Accept-Language': 'en' } }).catch(() => null),
+      apiClient.get('/public/clinics?lang=az', { headers: { 'Accept-Language': 'az' } }).catch(() => null),
+      apiClient.get('/public/clinics?lang=ru', { headers: { 'Accept-Language': 'ru' } }).catch(() => null),
+    ])
+    const baseList = Array.isArray(adminRes?.data)
+      ? adminRes.data
+      : Array.isArray(enRes?.data)
+        ? enRes.data
+        : []
+    const enMap = new Map((enRes?.data || []).map((c) => [c.id || c.slug, c]))
+    const azMap = new Map((azRes?.data || []).map((c) => [c.id || c.slug, c]))
+    const ruMap = new Map((ruRes?.data || []).map((c) => [c.id || c.slug, c]))
+
+    return baseList.map((c) => {
+      const key = c.id || c.slug
+      const en = enMap.get(key)
+      const az = azMap.get(key)
+      const ru = ruMap.get(key)
+      return {
+        ...c,
+        descriptionEn: c.descriptionEn ?? en?.description ?? c.description ?? '',
+        descriptionAz: c.descriptionAz ?? az?.description ?? '',
+        descriptionRu: c.descriptionRu ?? ru?.description ?? '',
+      }
+    })
   },
 
   async createClinic(data) {
@@ -163,8 +188,44 @@ const adminService = {
   // Doctors
   async getDoctors() {
     try {
-      const res = await apiClient.get('/public/doctors')
-      if (Array.isArray(res?.data)) return res.data
+      const res = await apiClient.get('/admin/doctors')
+      if (
+        Array.isArray(res?.data) &&
+        res.data.length > 0 &&
+        ('specializationEn' in res.data[0] || 'bioEn' in res.data[0])
+      ) {
+        return res.data
+      }
+    } catch {
+      // Fallback to multi-language /public/doctors fetch if /admin/doctors is unavailable
+    }
+    try {
+      const [enRes, azRes, ruRes] = await Promise.all([
+        apiClient.get('/public/doctors?lang=en', { headers: { 'Accept-Language': 'en' } }),
+        apiClient.get('/public/doctors?lang=az', { headers: { 'Accept-Language': 'az' } }).catch(() => null),
+        apiClient.get('/public/doctors?lang=ru', { headers: { 'Accept-Language': 'ru' } }).catch(() => null),
+      ])
+      if (Array.isArray(enRes?.data)) {
+        const azMap = new Map((azRes?.data || []).map((d) => [d.id, d]))
+        const ruMap = new Map((ruRes?.data || []).map((d) => [d.id, d]))
+        return enRes.data.map((enDoc, idx) => {
+          const azDoc = azMap.get(enDoc.id)
+          const ruDoc = ruMap.get(enDoc.id)
+          return {
+            ...enDoc,
+            displayOrder: enDoc.displayOrder ?? idx,
+            titleEn: enDoc.title || '',
+            titleAz: azDoc?.title || '',
+            titleRu: ruDoc?.title || '',
+            specializationEn: enDoc.specialization || '',
+            specializationAz: azDoc?.specialization || '',
+            specializationRu: ruDoc?.specialization || '',
+            bioEn: enDoc.bio || '',
+            bioAz: azDoc?.bio || '',
+            bioRu: ruDoc?.bio || '',
+          }
+        })
+      }
     } catch {
       // Fallback: aggregate doctors from clinic details if /public/doctors fails
     }

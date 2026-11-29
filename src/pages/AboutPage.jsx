@@ -83,7 +83,7 @@ const HOW_IT_WORKS_STEPS = [
     stepNumber: 3,
     title: 'Travel, E-Visa & Insurance support',
     content:
-      'Our coordination team assists with your Azerbaijan E-Visa application, travel insurance, flight coordination via Aviadesk, hotel stay with Gezoba Travel, and car rental via acar.az.',
+      'Our coordination team assists with your Azerbaijan E-Visa application, travel insurance, flight coordination via Aviadesk, hotel stay with Gezoba Travel, and car rental via Urban Rent Car.',
   },
   {
     stepNumber: 4,
@@ -123,12 +123,16 @@ const STATIC_SUBPAGES = {
       `${BRAND.name} partners with Aviadesk to provide seamless flight options, flexible scheduling, and dedicated ticketing support for international patients and accompanying family members flying to Baku.`,
     ],
   },
-  'acar-rent': {
-    title: 'acar.az Rent',
+  'urban-rent-car': {
+    title: 'Urban Rent Car',
     subtitle: 'Trusted car rental & mobility partner in Baku',
     icon: Car,
+    externalLink: {
+      label: 'Visit Urban Rent Car on Instagram',
+      href: 'https://www.instagram.com/urbanrentacar.az/',
+    },
     paragraphs: [
-      'In partnership with acar.az Rent, patients and their families can arrange comfortable, reliable vehicles with or without a driver for effortless transportation between the airport, hotel, and clinics in Baku.',
+      'In partnership with Urban Rent Car, patients and their families can arrange comfortable, reliable vehicles with or without a driver for effortless transportation between the airport, hotel, and clinics in Baku.',
     ],
   },
   'travel-insurance': {
@@ -154,7 +158,7 @@ const STATIC_SUBPAGES = {
 const SUBPAGE_ICONS = {
   'gezoba-travel': Smartphone,
   aviadesk: Plane,
-  'acar-rent': Car,
+  'urban-rent-car': Car,
   'travel-insurance': ShieldPlus,
   'e-visa': FileCheck2,
 }
@@ -500,7 +504,7 @@ export default function AboutPage() {
                   {[
                     'gezoba-travel',
                     'aviadesk',
-                    'acar-rent',
+                    'urban-rent-car',
                     'travel-insurance',
                     'e-visa',
                   ].map((slug) => {
@@ -574,7 +578,7 @@ export default function AboutPage() {
             </div>
           )}
 
-          {/* Partner & Service Subpages (Gezoba Travel, Aviadesk, acar.az, Travel Insurance, E-Visa) */}
+          {/* Partner & Service Subpages (Gezoba Travel, Aviadesk, Urban Rent Car, Travel Insurance, E-Visa) */}
           {subpage && subpage !== 'how-it-works' && (
             <div>
               {!subContent ? (

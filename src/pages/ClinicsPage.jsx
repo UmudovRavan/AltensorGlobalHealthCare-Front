@@ -1,18 +1,24 @@
+import { Crown } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import SectionLoader from '../components/common/SectionLoader'
 import { useTranslation } from '../hooks/useTranslation'
 import { useUI } from '../hooks/useUI'
 import { CLINICS } from '../data/clinics'
-import { DOCTORS } from '../data/doctors'
+import { DOCTORS, isFeaturedDirector, sortDoctorsWithDirectorFirst } from '../data/doctors'
 import { apiClient, resolveMediaUrl } from '../services/apiClient'
 
 function normalizeClinic(c, idx) {
   if (!c) return null
   if (c.image && c.specialties && Array.isArray(c.services)) return c
   const fallback = CLINICS[idx % CLINICS.length] || CLINICS[0] || null
-  const servicesList = Array.isArray(c.services) && c.services.length > 0
-    ? c.services.map((s) => (typeof s === 'string' ? s : s?.title || s?.name)).filter(Boolean)
+  const rawServices = Array.isArray(c.services) && c.services.length > 0
+    ? c.services
+    : Array.isArray(c.offeredServices) && c.offeredServices.length > 0
+      ? c.offeredServices
+      : []
+  const servicesList = rawServices.length > 0
+    ? rawServices.map((s) => (typeof s === 'string' ? s : s?.title || s?.name)).filter(Boolean)
     : Array.isArray(c.specialties) && c.specialties.length > 0
       ? c.specialties
       : fallback?.services || fallback?.specialties || ['Medical Care']
@@ -26,7 +32,7 @@ function normalizeClinic(c, idx) {
     summary: c.shortDescription || c.description || fallback?.summary || fallback?.description || '',
     description: c.description || fallback?.description || '',
     fullDescription: c.description || fallback?.fullDescription || fallback?.description || '',
-    image: resolveMediaUrl(c.coverImageUrl) || resolveMediaUrl(c.logoUrl) || fallback?.image || '',
+    image: resolveMediaUrl(c.coverUrl || c.coverImageUrl) || resolveMediaUrl(c.logoUrl) || fallback?.image || '',
     logoUrl: resolveMediaUrl(c.logoUrl) || '',
     specialties: c.specialties || servicesList,
     services: servicesList,
@@ -85,6 +91,7 @@ export default function ClinicsPage() {
           res.data.map((d, idx) => ({
             slug: d.id,
             name: d.fullName,
+            title: d.title || '',
             specialty: d.specialization || d.title || 'Specialist',
             clinicSlug: d.clinicId,
             clinicName: d.clinicName,
@@ -119,13 +126,14 @@ export default function ClinicsPage() {
       ? clinic.doctors.map((d, idx) => ({
           slug: d.id,
           name: d.fullName,
+          title: d.title || '',
           specialty: d.specialization || d.title || 'Specialist',
           clinicSlug: clinic.id,
           clinicName: clinic.name,
           image: resolveMediaUrl(d.photoUrl) || DOCTORS[idx % DOCTORS.length]?.image,
         }))
       : null
-    const clinicDoctors =
+    const clinicDoctors = sortDoctorsWithDirectorFirst(
       detailDoctors && detailDoctors.length > 0
         ? detailDoctors
         : doctorsList.filter(
@@ -134,12 +142,13 @@ export default function ClinicsPage() {
               d.clinicSlug === clinic.id ||
               d.clinicName === clinic.name
           )
+    )
 
     return (
       <div className="zm-container py-16">
         <nav className="mb-6 text-[1.3rem] text-[#666666]">
-          <Link to="/en" className="text-[#3665f6] hover:underline">Home</Link> /{' '}
-          <Link to="/en/clinics" className="text-[#3665f6] hover:underline">Clinics</Link> /{' '}
+          <Link to="/en" className="text-[#3665f6] hover:underline">{t('about.home', 'Home')}</Link> /{' '}
+          <Link to="/en/clinics" className="text-[#3665f6] hover:underline">{t('nav.clinics', 'Clinics')}</Link> /{' '}
           <span>{clinic.name}</span>
         </nav>
 
@@ -165,7 +174,11 @@ export default function ClinicsPage() {
 
             <div className="mt-6">
               <p className="mb-2 text-[1.2rem] font-bold uppercase text-[#0a295b]">
-                Medical services
+                {language === 'az'
+                  ? 'Tibbi xidmətlər'
+                  : language === 'ru'
+                    ? 'Медицинские услуги'
+                    : 'Medical services'}
               </p>
               <div className="flex flex-wrap gap-2">
                 {(clinic.services || clinic.specialties || []).map((srv) => (
@@ -184,7 +197,13 @@ export default function ClinicsPage() {
               onClick={() => openInquiry(`Inquiry for ${clinic.name}`)}
               className="zm-btn zm-btn-green mt-8"
             >
-              <span>Send inquiry</span>
+              <span>
+                {language === 'az'
+                  ? 'Sorğu göndər'
+                  : language === 'ru'
+                    ? 'Отправить запрос'
+                    : 'Send inquiry'}
+              </span>
             </button>
           </div>
         </div>
@@ -192,32 +211,49 @@ export default function ClinicsPage() {
         {clinicDoctors.length > 0 && (
           <div className="mt-16">
             <h2 className="text-[3.4rem] font-bold text-[#0c3a94]">
-              Doctors at {clinic.name}
+              {language === 'az'
+                ? `${clinic.name} həkimləri`
+                : language === 'ru'
+                  ? `Врачи клиники ${clinic.name}`
+                  : `Doctors at ${clinic.name}`}
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {clinicDoctors.map((doc) => (
-                <Link
-                  key={doc.slug}
-                  to={`/en/doctors/${doc.slug}`}
-                  className="flex flex-col rounded-[12px] border border-[#3665f6] bg-white p-5 hover:shadow-md"
-                >
-                  <div className="aspect-[9/16] w-full overflow-hidden rounded-[8px] bg-[#f4f7fc]">
-                    {doc.image && (
-                      <img
-                        src={doc.image}
-                        alt={doc.name}
-                        className="h-full w-full object-contain"
-                      />
-                    )}
-                  </div>
-                  <p className="mt-4 text-[1.15rem] font-bold uppercase text-[#3665f6]">
-                    {doc.specialty}
-                  </p>
-                  <p className="mt-1 text-[2.2rem] font-semibold text-[#0a295b]">
-                    {doc.name}
-                  </p>
-                </Link>
-              ))}
+              {clinicDoctors.map((doc) => {
+                const isDirector = isFeaturedDirector(doc)
+                return (
+                  <Link
+                    key={doc.slug}
+                    to={`/en/doctors/${doc.slug}`}
+                    className={`flex flex-col rounded-[12px] p-5 hover:shadow-md ${
+                      isDirector
+                        ? 'border-2 border-[#d4af37] bg-gradient-to-b from-[#fffdf4] via-white to-[#fef8e4] shadow-[0_10px_28px_rgba(212,175,55,0.18)]'
+                        : 'border border-[#3665f6] bg-white'
+                    }`}
+                  >
+                    <div className={`relative aspect-[9/16] w-full overflow-hidden rounded-[8px] ${isDirector ? 'bg-[#fdf8e8]' : 'bg-[#f4f7fc]'}`}>
+                      {isDirector && (
+                        <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#b8860b] via-[#d4af37] to-[#b8860b] px-3 py-1 text-[1.1rem] font-bold uppercase tracking-wider text-white shadow-md">
+                          <Crown className="h-3.5 w-3.5" />
+                          {doc.title}
+                        </span>
+                      )}
+                      {doc.image && (
+                        <img
+                          src={doc.image}
+                          alt={doc.name}
+                          className="h-full w-full object-contain"
+                        />
+                      )}
+                    </div>
+                    <p className={`mt-4 text-[1.15rem] font-bold uppercase ${isDirector ? 'text-[#9a7209]' : 'text-[#3665f6]'}`}>
+                      {doc.specialty}
+                    </p>
+                    <p className="mt-1 text-[2.2rem] font-semibold text-[#0a295b]">
+                      {doc.name}
+                    </p>
+                  </Link>
+                )
+              })}
             </div>
           </div>
         )}
@@ -250,7 +286,7 @@ export default function ClinicsPage() {
           htmlFor="filter-clinic-name"
           className="mb-1.5 block text-[1.15rem] font-bold uppercase text-[#0a295b]"
         >
-          NAME
+          {language === 'az' ? 'AD' : language === 'ru' ? 'НАЗВАНИЕ' : 'NAME'}
         </label>
         <input
           id="filter-clinic-name"
@@ -258,7 +294,13 @@ export default function ClinicsPage() {
           type="text"
           value={nameFilter}
           onChange={(e) => setNameFilter(e.target.value)}
-          placeholder="Search clinic name..."
+          placeholder={
+            language === 'az'
+              ? 'Klinika adını axtar...'
+              : language === 'ru'
+                ? 'Поиск по названию клиники...'
+                : 'Search clinic name...'
+          }
           className="w-full rounded-[8px] border border-[#c7c7c7] bg-white px-4 py-2.5 text-[1.5rem] outline-none focus:border-[#3665f6]"
         />
       </div>

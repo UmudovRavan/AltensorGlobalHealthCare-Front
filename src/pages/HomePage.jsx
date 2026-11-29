@@ -7,7 +7,6 @@ import IntroSection from '../components/sections/IntroSection'
 import NewsletterSection from '../components/sections/NewsletterSection'
 import PlanSection from '../components/sections/PlanSection'
 import RefundSection from '../components/sections/RefundSection'
-import ReviewsSection from '../components/sections/ReviewsSection'
 import SearchSection from '../components/sections/SearchSection'
 import ServicesSection from '../components/sections/ServicesSection'
 
@@ -16,7 +15,6 @@ export default function HomePage() {
     <>
       <HeroSection />
       <IntroSection />
-      <ReviewsSection />
       <ServicesSection />
       <DoctorsSection />
       <ClinicsSection />

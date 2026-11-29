@@ -70,13 +70,11 @@ function ImageDropzone({
           setDragOver(false)
           handleFiles(e.dataTransfer.files)
         }}
-        className={`group relative flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[12px] border-2 border-dashed transition-all ${
-          aspect === 'square' ? 'h-[148px]' : 'h-[148px]'
-        } ${
-          dragOver
+        className={`group relative flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[12px] border-2 border-dashed transition-all ${aspect === 'square' ? 'h-[148px]' : 'h-[148px]'
+          } ${dragOver
             ? 'border-[#3665f6] bg-[#eef3ff]'
             : 'border-[#cbd5e1] bg-[#f8faff] hover:border-[#3665f6] hover:bg-[#f0f5ff]'
-        }`}
+          }`}
       >
         <input
           ref={inputRef}
@@ -91,9 +89,8 @@ function ImageDropzone({
             <img
               src={previewSrc}
               alt={label}
-              className={`h-full w-full ${
-                aspect === 'square' ? 'object-contain p-2' : 'object-cover'
-              }`}
+              className={`h-full w-full ${aspect === 'square' ? 'object-contain p-2' : 'object-cover'
+                }`}
             />
             <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#061838]/55 opacity-0 transition-opacity group-hover:opacity-100">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[1.2rem] font-semibold text-[#0c3a94] shadow">
@@ -232,9 +229,8 @@ export default function AdminEntityModal({
       }}
     >
       <div
-        className={`flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[18px] border border-[#dbe4f3] bg-white shadow-2xl ${
-          modalType === 'category' ? 'max-w-[580px]' : 'max-w-[780px]'
-        }`}
+        className={`flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[18px] border border-[#dbe4f3] bg-white shadow-2xl ${modalType === 'category' ? 'max-w-[580px]' : 'max-w-[780px]'
+          }`}
       >
         {/* Header */}
         <div className="flex items-start justify-between bg-gradient-to-r from-[#0c3a94] via-[#1748ad] to-[#295ee0] px-7 py-5 text-white">
@@ -289,7 +285,7 @@ export default function AdminEntityModal({
                     hint="JPG or WebP (16:9 recommended)"
                     aspect="wide"
                     file={clinicCoverFile}
-                    existingUrl={editingEntity?.data?.coverImageUrl}
+                    existingUrl={editingEntity?.data?.coverUrl || editingEntity?.data?.coverImageUrl}
                     onFileSelect={setClinicCoverFile}
                   />
                 </div>
@@ -354,17 +350,48 @@ export default function AdminEntityModal({
                 </div>
               </div>
 
-              <div>
-                <label className={labelClass}>Description (EN)</label>
-                <textarea
-                  rows={3}
-                  placeholder="Overview of clinic accreditations, specialties, and facilities..."
-                  value={clinicForm.descriptionEn}
-                  onChange={(e) =>
-                    setClinicForm({ ...clinicForm, descriptionEn: e.target.value })
-                  }
-                  className={inputClass}
-                />
+              <div className="space-y-4 rounded-[12px] border border-[#e8edf5] bg-[#f8faff] p-4">
+                <p className="text-[1.2rem] font-bold tracking-wider text-[#3665f6] uppercase">
+                  Localized Descriptions (EN / AZ / RU)
+                </p>
+                <div>
+                  <label className={labelClass}>Description (EN)</label>
+                  <textarea
+                    rows={3}
+                    placeholder="Overview of clinic accreditations, specialties, and facilities..."
+                    value={clinicForm.descriptionEn}
+                    onChange={(e) =>
+                      setClinicForm({ ...clinicForm, descriptionEn: e.target.value })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>Description (AZ)</label>
+                    <textarea
+                      rows={3}
+                      placeholder="Klinika haqqında məlumat (Azərbaycan dilində)..."
+                      value={clinicForm.descriptionAz}
+                      onChange={(e) =>
+                        setClinicForm({ ...clinicForm, descriptionAz: e.target.value })
+                      }
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Description (RU)</label>
+                    <textarea
+                      rows={3}
+                      placeholder="Описание клиники (на русском)..."
+                      value={clinicForm.descriptionRu}
+                      onChange={(e) =>
+                        setClinicForm({ ...clinicForm, descriptionRu: e.target.value })
+                      }
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
               </div>
             </>
           )}
@@ -421,27 +448,6 @@ export default function AdminEntityModal({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className={labelClass}>Academic Title</label>
-                  <input
-                    placeholder="e.g. Prof. Dr. sc."
-                    value={doctorForm.titleEn}
-                    onChange={(e) => setDoctorForm({ ...doctorForm, titleEn: e.target.value })}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>Specialization (EN) *</label>
-                  <input
-                    required
-                    placeholder="e.g. Orthopaedics & Traumatology"
-                    value={doctorForm.specializationEn}
-                    onChange={(e) =>
-                      setDoctorForm({ ...doctorForm, specializationEn: e.target.value })
-                    }
-                    className={inputClass}
-                  />
-                </div>
-                <div>
                   <label className={labelClass}>Experience (Years)</label>
                   <input
                     type="number"
@@ -464,17 +470,165 @@ export default function AdminEntityModal({
                     className={inputClass}
                   />
                 </div>
+                <div>
+                  <label className={labelClass}>Display Order</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={999}
+                    value={doctorForm.displayOrder ?? 1}
+                    onChange={(e) =>
+                      setDoctorForm({ ...doctorForm, displayOrder: Number(e.target.value) })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+                <div className="flex items-end">
+                  <label className="flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] border border-[#e5c158] bg-[#fffbeb] px-3.5 py-2.5 text-[1.25rem] font-semibold text-[#8a6508]">
+                    <input
+                      type="checkbox"
+                      checked={
+                        Number(doctorForm.displayOrder) === 0 ||
+                        /(director|head|chief|founder|müdir|rəhbər|baş|директор|руководитель)/i.test(
+                          doctorForm.titleEn || doctorForm.titleAz || doctorForm.titleRu || ''
+                        )
+                      }
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          const hasDirectorWord = (val) =>
+                            /(director|head|chief|founder|lead|müdir|mudir|rəhbər|rehber|baş|bas|директор|руководитель|глав)/i.test(
+                              val || ''
+                            )
+                          const withTitle = (existing, label) => {
+                            const clean = (existing || '').trim()
+                            if (!clean) return label
+                            return hasDirectorWord(clean) ? clean : `${label} · ${clean}`
+                          }
+                          setDoctorForm({
+                            ...doctorForm,
+                            displayOrder: 0,
+                            titleEn: withTitle(doctorForm.titleEn, 'Director'),
+                            titleAz: withTitle(doctorForm.titleAz, 'Klinika Rəhbəri'),
+                            titleRu: withTitle(doctorForm.titleRu, 'Директор клиники'),
+                          })
+                        } else {
+                          setDoctorForm({
+                            ...doctorForm,
+                            displayOrder: Number(doctorForm.displayOrder) === 0 ? 1 : doctorForm.displayOrder,
+                          })
+                        }
+                      }}
+                      className="h-4 w-4 accent-[#b8860b]"
+                    />
+                    <span>Pin to Top &amp; Gold Highlight (Director)</span>
+                  </label>
+                </div>
               </div>
 
-              <div>
-                <label className={labelClass}>Biography &amp; Credentials (EN)</label>
-                <textarea
-                  rows={3}
-                  placeholder="Education, board certifications, surgical focus..."
-                  value={doctorForm.bioEn}
-                  onChange={(e) => setDoctorForm({ ...doctorForm, bioEn: e.target.value })}
-                  className={inputClass}
-                />
+              <div className="space-y-4 rounded-[12px] border border-[#e8edf5] bg-[#f8faff] p-4">
+                <p className="text-[1.2rem] font-bold tracking-wider text-[#3665f6] uppercase">
+                  Localized Profile (EN / AZ / RU)
+                </p>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label className={labelClass}>Academic Title (EN)</label>
+                    <input
+                      placeholder="e.g. Prof. Dr. sc."
+                      value={doctorForm.titleEn}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, titleEn: e.target.value })}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Academic Title (AZ)</label>
+                    <input
+                      placeholder="məs. Prof. Dr."
+                      value={doctorForm.titleAz}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, titleAz: e.target.value })}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Academic Title (RU)</label>
+                    <input
+                      placeholder="напр. Проф. д-р"
+                      value={doctorForm.titleRu}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, titleRu: e.target.value })}
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label className={labelClass}>Specialization (EN) *</label>
+                    <input
+                      required
+                      placeholder="e.g. Aesthetic Dentistry"
+                      value={doctorForm.specializationEn}
+                      onChange={(e) =>
+                        setDoctorForm({ ...doctorForm, specializationEn: e.target.value })
+                      }
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Specialization (AZ)</label>
+                    <input
+                      placeholder="məs. Estetik Stomatologiya"
+                      value={doctorForm.specializationAz}
+                      onChange={(e) =>
+                        setDoctorForm({ ...doctorForm, specializationAz: e.target.value })
+                      }
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Specialization (RU)</label>
+                    <input
+                      placeholder="напр. Эстетическая стоматология"
+                      value={doctorForm.specializationRu}
+                      onChange={(e) =>
+                        setDoctorForm({ ...doctorForm, specializationRu: e.target.value })
+                      }
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className={labelClass}>Biography &amp; Credentials (EN)</label>
+                  <textarea
+                    rows={3}
+                    placeholder="Education, board certifications, surgical focus..."
+                    value={doctorForm.bioEn}
+                    onChange={(e) => setDoctorForm({ ...doctorForm, bioEn: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>Biography &amp; Credentials (AZ)</label>
+                    <textarea
+                      rows={3}
+                      placeholder="Təhsil, sertifikatlar, ixtisaslaşma..."
+                      value={doctorForm.bioAz}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, bioAz: e.target.value })}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Biography &amp; Credentials (RU)</label>
+                    <textarea
+                      rows={3}
+                      placeholder="Образование, сертификаты, специализация..."
+                      value={doctorForm.bioRu}
+                      onChange={(e) => setDoctorForm({ ...doctorForm, bioRu: e.target.value })}
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
               </div>
             </>
           )}

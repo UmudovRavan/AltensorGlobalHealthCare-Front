@@ -14,7 +14,7 @@ const ALTENSOR_CONTENT = {
   },
   'travel-and-accommodation': {
     title: 'Travel & Accommodation',
-    text: 'Partner flights via Aviadesk, vetted hotel accommodations with Gezoba Travel, car rentals via acar.az, e-visa assistance, and travel insurance organized in one seamless itinerary.',
+    text: 'Partner flights via Aviadesk, vetted hotel accommodations with Gezoba Travel, car rentals via Urban Rent Car, e-visa assistance, and travel insurance organized in one seamless itinerary.',
   },
   'baku-gastro': {
     title: 'Baku Culinary Guide',

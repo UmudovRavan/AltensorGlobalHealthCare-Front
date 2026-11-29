@@ -3,7 +3,7 @@ import elvinPhoto from '../assets/img/Elvin Muzaffarli.jpeg'
 export const BRAND = {
   name: 'Altensor Global Healthcare',
   shortName: 'Altensor',
-  email: 'info@altensorhealthcare.com',
+  email: 'info@altensorglobalhealthcare.com',
   phone: '+994 10 472 75 78',
   address: '8th Floor, 152 Heydar Aliyev Avenue, Baku AZ1029',
   whatsapp: 'https://wa.me/994104727578',

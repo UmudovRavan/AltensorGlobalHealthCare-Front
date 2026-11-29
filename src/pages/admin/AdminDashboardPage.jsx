@@ -100,18 +100,26 @@ export default function AdminDashboardPage() {
     address: '',
     phone: '',
     email: '',
+    descriptionAz: '',
     descriptionEn: '',
+    descriptionRu: '',
     displayOrder: 1,
   })
   const [doctorForm, setDoctorForm] = useState({
     clinicId: '',
     fullName: '',
+    titleAz: '',
     titleEn: '',
+    titleRu: '',
+    specializationAz: '',
     specializationEn: '',
+    specializationRu: '',
     experienceYears: 10,
     email: '',
     phone: '',
+    bioAz: '',
     bioEn: '',
+    bioRu: '',
     displayOrder: 1,
   })
   const [categoryForm, setCategoryForm] = useState({
@@ -329,7 +337,9 @@ export default function AdminDashboardPage() {
       address: '',
       phone: '',
       email: '',
+      descriptionAz: '',
       descriptionEn: '',
+      descriptionRu: '',
       displayOrder: 1,
     })
     setModalType('clinic')
@@ -346,7 +356,9 @@ export default function AdminDashboardPage() {
       address: c.address || '',
       phone: c.phone || '',
       email: c.email || '',
-      descriptionEn: c.description || c.descriptionEn || '',
+      descriptionAz: c.descriptionAz || '',
+      descriptionEn: c.descriptionEn || c.description || '',
+      descriptionRu: c.descriptionRu || '',
       displayOrder: c.displayOrder || 1,
     })
     setModalType('clinic')
@@ -358,12 +370,18 @@ export default function AdminDashboardPage() {
     setDoctorForm({
       clinicId: clinics?.[0]?.id || '',
       fullName: '',
+      titleAz: '',
       titleEn: '',
+      titleRu: '',
+      specializationAz: '',
       specializationEn: '',
+      specializationRu: '',
       experienceYears: 10,
       email: '',
       phone: '',
+      bioAz: '',
       bioEn: '',
+      bioRu: '',
       displayOrder: 1,
     })
     setModalType('doctor')
@@ -375,13 +393,19 @@ export default function AdminDashboardPage() {
     setDoctorForm({
       clinicId: d.clinicId || clinics?.[0]?.id || '',
       fullName: d.fullName || '',
-      titleEn: d.title || d.titleEn || '',
-      specializationEn: d.specialization || d.specializationEn || '',
+      titleAz: d.titleAz || '',
+      titleEn: d.titleEn || d.title || '',
+      titleRu: d.titleRu || '',
+      specializationAz: d.specializationAz || '',
+      specializationEn: d.specializationEn || d.specialization || '',
+      specializationRu: d.specializationRu || '',
       experienceYears: d.experienceYears ?? 10,
       email: d.email || '',
       phone: d.phone || '',
-      bioEn: d.bio || d.bioEn || '',
-      displayOrder: d.displayOrder || 1,
+      bioAz: d.bioAz || '',
+      bioEn: d.bioEn || d.bio || '',
+      bioRu: d.bioRu || '',
+      displayOrder: d.displayOrder ?? 1,
     })
     setModalType('doctor')
   }
@@ -397,6 +421,8 @@ export default function AdminDashboardPage() {
         ...clinicForm,
         slug: clinicForm.slug || slugify(clinicForm.name),
         descriptionAz: clinicForm.descriptionAz || clinicForm.descriptionEn,
+        descriptionEn: clinicForm.descriptionEn || clinicForm.descriptionAz,
+        descriptionRu: clinicForm.descriptionRu || clinicForm.descriptionEn || clinicForm.descriptionAz,
         ...(isEdit ? { isActive: editingEntity.data?.isActive ?? true } : {}),
       }
       const saved = isEdit
@@ -425,11 +451,38 @@ export default function AdminDashboardPage() {
     setModalSubmitting(true)
     try {
       const isEdit = editingEntity?.type === 'doctor'
+      const hasDirectorWord = (val) =>
+        /(director|head|chief|founder|lead|müdir|mudir|rəhbər|rehber|baş|bas|директор|руководитель|глав)/i.test(
+          val || ''
+        )
+      const isPinnedDirector =
+        Number(doctorForm.displayOrder) === 0 ||
+        hasDirectorWord(doctorForm.titleAz) ||
+        hasDirectorWord(doctorForm.titleEn) ||
+        hasDirectorWord(doctorForm.titleRu)
+      const ensureDirectorTitle = (val, fallback, label) => {
+        const clean = (val || fallback || '').trim()
+        if (!isPinnedDirector) return clean
+        if (!clean) return label
+        return hasDirectorWord(clean) ? clean : `${label} · ${clean}`
+      }
       const payload = {
         ...doctorForm,
-        titleAz: doctorForm.titleAz || doctorForm.titleEn,
+        displayOrder: isPinnedDirector ? 0 : Number(doctorForm.displayOrder) || 1,
+        titleAz: ensureDirectorTitle(doctorForm.titleAz, doctorForm.titleEn, 'Klinika Rəhbəri'),
+        titleEn: ensureDirectorTitle(doctorForm.titleEn, doctorForm.titleAz, 'Director'),
+        titleRu: ensureDirectorTitle(
+          doctorForm.titleRu,
+          doctorForm.titleEn || doctorForm.titleAz,
+          'Директор клиники'
+        ),
         specializationAz: doctorForm.specializationAz || doctorForm.specializationEn,
+        specializationEn: doctorForm.specializationEn || doctorForm.specializationAz,
+        specializationRu:
+          doctorForm.specializationRu || doctorForm.specializationEn || doctorForm.specializationAz,
         bioAz: doctorForm.bioAz || doctorForm.bioEn,
+        bioEn: doctorForm.bioEn || doctorForm.bioAz,
+        bioRu: doctorForm.bioRu || doctorForm.bioEn || doctorForm.bioAz,
         experienceYears: Number(doctorForm.experienceYears) || 0,
         ...(isEdit ? { isActive: editingEntity.data?.isActive ?? true } : {}),
       }
@@ -544,9 +597,8 @@ export default function AdminDashboardPage() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[265px] flex-col border-r border-[#e8edf5] bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[265px] flex-col border-r border-[#e8edf5] bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         <div className="flex h-[76px] items-center justify-between border-b border-[#e8edf5] px-6">
           <Link to="/en">
@@ -577,11 +629,10 @@ export default function AdminDashboardPage() {
                     setActiveTab(item.id)
                     setSidebarOpen(false)
                   }}
-                  className={`flex w-full cursor-pointer items-center gap-3 rounded-[8px] px-4 py-3 text-left text-[1.4rem] font-semibold transition-colors ${
-                    active
-                      ? 'bg-[#3665f6] text-white'
-                      : 'text-[#0a295b] hover:bg-[#f0f4ff] hover:text-[#3665f6]'
-                  }`}
+                  className={`flex w-full cursor-pointer items-center gap-3 rounded-[8px] px-4 py-3 text-left text-[1.4rem] font-semibold transition-colors ${active
+                    ? 'bg-[#3665f6] text-white'
+                    : 'text-[#0a295b] hover:bg-[#f0f4ff] hover:text-[#3665f6]'
+                    }`}
                 >
                   <Icon className="h-5 w-5 shrink-0" />
                   <span>{item.label}</span>
@@ -634,11 +685,10 @@ export default function AdminDashboardPage() {
                   key={code}
                   type="button"
                   onClick={() => setLanguage(code)}
-                  className={`cursor-pointer rounded-full px-3 py-1 text-[1.15rem] font-bold uppercase transition-colors ${
-                    language === code
-                      ? 'bg-[#3665f6] text-white shadow-2xs'
-                      : 'text-[#64748b] hover:text-[#0c3a94]'
-                  }`}
+                  className={`cursor-pointer rounded-full px-3 py-1 text-[1.15rem] font-bold uppercase transition-colors ${language === code
+                    ? 'bg-[#3665f6] text-white shadow-2xs'
+                    : 'text-[#64748b] hover:text-[#0c3a94]'
+                    }`}
                 >
                   {code}
                 </button>
@@ -870,7 +920,7 @@ export default function AdminDashboardPage() {
                               {d.fullName}
                             </h3>
                             <p className="mt-0.5 text-[1.3rem] font-semibold text-[#3665f6]">
-                              {d.specialization || d.title}
+                              {d.specializationEn || d.specializationAz || d.specialization || d.titleEn || d.title}
                             </p>
                             <p className="mt-1 text-[1.25rem] text-[#707070]">
                               {d.clinicName} • {d.experienceYears} yrs exp

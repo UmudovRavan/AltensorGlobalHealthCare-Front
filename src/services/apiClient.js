@@ -80,16 +80,20 @@ async function refreshTokenCall() {
 }
 
 export async function apiRequest(endpoint, options = {}) {
-  const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`
+  const rawUrl = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`
   const headers = {
     ...options.headers,
   }
 
-  // Language header (read from localStorage or default to 'en')
-  const activeLang = localStorage.getItem('altensor_lang') || 'en'
-  if (!headers['Accept-Language']) {
-    headers['Accept-Language'] = activeLang
-  }
+  // Language header & query parameter (read from explicit header, localStorage, or default to 'en')
+  const activeLang = headers['Accept-Language'] || localStorage.getItem('altensor_lang') || 'en'
+  headers['Accept-Language'] = activeLang
+
+  const method = (options.method || 'GET').toUpperCase()
+  const url =
+    method === 'GET' && !/[?&]lang=/i.test(rawUrl)
+      ? `${rawUrl}${rawUrl.includes('?') ? '&' : '?'}lang=${encodeURIComponent(activeLang)}`
+      : rawUrl
 
   // Token header
   const token = tokenStorage.getAccessToken()
