@@ -1,13 +1,9 @@
 import { Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BRAND } from '../../data/brand'
-import { EU_BADGE_URL } from '../../data/homeData'
 import { FOOTER_NAVIGATE, FOOTER_RESOURCES } from '../../data/navigation'
 import { useTranslation } from '../../hooks/useTranslation'
-import AltensorLogo from '../common/AltensorLogo'
 import { SwiperArrowIcon } from '../common/ZagrebIcons'
-
-const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
   const { t } = useTranslation()
@@ -133,25 +129,6 @@ export default function Footer() {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom White Bar */}
-      <div className="flex min-h-[90px] items-center bg-white py-4">
-        <div className="zm-container flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="flex items-center gap-4">
-            <Link to="/en" aria-label={BRAND.name}>
-              <AltensorLogo compact />
-            </Link>
-            <p className="text-[1.2rem] text-[#555555]">
-              Copyright {CURRENT_YEAR} {BRAND.name} · {t('footer.rights')}
-            </p>
-          </div>
-          <img
-            src={EU_BADGE_URL}
-            alt="Funded by the European Union"
-            className="h-[46px] w-auto object-contain"
-          />
         </div>
       </div>
     </footer>
